@@ -1,0 +1,16 @@
+[Unit]
+Description=Bingi Karthik portfolio
+After=network.target
+
+[Service]
+DynamicUser=yes
+WorkingDirectory=/opt/portfolio
+EnvironmentFile=/etc/portfolio.env
+ExecStart=/usr/bin/node /opt/portfolio/server.mjs
+Restart=on-failure
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target
